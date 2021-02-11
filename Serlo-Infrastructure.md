@@ -14,3 +14,10 @@ We made this switch for a plethora of reasons:
 * serlo.org was not fast enough for our needs any longer
 
 The switch has not been made completely yet, so serlo.org is still sticking around for now. Currently, the Cloudfare worker decides which request is routed via serlo.org and which is going through the api. However, we are working on eliminating serlo.org as soon as possible.
+
+# List of repositories belonging to this project
+* [Frontend](https://github.com/serlo/frontend)
+* [Api](https://github.com/serlo/api.serlo.org)
+* [Cloudflare Worker](https://github.com/serlo/serlo.org-cloudflare-worker)
+* [serlo.org](https://github.com/serlo/serlo.org)
+* [Database Layer](https://github.com/serlo/serlo.org-database-layer)
