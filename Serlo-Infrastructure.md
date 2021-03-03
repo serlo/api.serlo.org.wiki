@@ -1,7 +1,6 @@
 # Legacy Infrastructure
 Formerly, all requests would go through a monolith written in php (serlo.org). The path of a request would look like this:
-[insert infographic here]
-
+![mat-reding-DoHT6z3kkQE-unsplash](https://user-images.githubusercontent.com/69151407/109815832-5e760780-7c30-11eb-9a5e-c35cca2eeea5.jpg)
 # Current (Planned) Infrastructure
 Since then, we have switched to a microservice architecture that looks like this:
 [insert infographic here]
