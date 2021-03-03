@@ -5,7 +5,8 @@ Formerly, all requests would go through a monolith written in php (serlo.org). T
 
 # Current (Planned) Infrastructure
 Since then, we have switched to a microservice architecture that looks like this:
-[insert infographic here]
+
+<img width="801" alt="Bildschirmfoto 2021-03-03 um 15 05 51" src="https://user-images.githubusercontent.com/69151407/109817440-3b4c5780-7c32-11eb-94c5-60ed11684488.png">
 
 We made this switch for a plethora of reasons:
 * the monolith grew large and unwieldy
