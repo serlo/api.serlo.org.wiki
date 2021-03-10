@@ -1,1 +1,0 @@
-Serlo Education rocks!
