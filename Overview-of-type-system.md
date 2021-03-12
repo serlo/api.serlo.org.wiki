@@ -47,7 +47,9 @@ enum Instance {
 
 In order to reference a payload type in tests or helper functions you can use the `Payload<..., ...>` helper from `~/internals/model`. This helper takes two arguments: the name of the service model and the name of the model function for the endpoint. To refer to the alias endpoint you can write `Payload<"serlo", "getAlias">`.
 
-Behind the scenes `Payload<...>` is the same as the return type of the endpoint function ([unpromisfied version](https://millsp.github.io/ts-toolbelt/modules/any_await.html) and [without null](https://www.typescriptlang.org/docs/handbook/utility-types.html#nonnullabletype)). In this example we have:
+**Note:** Normally the payload and the model type (see later section) are the same and thus there is no need to to use `Payload<...>` in tests or resolver function. The usage of `Model<...>` is recommended. However some payloads / endpoints are only used internally and their results are never exposed in a GraphQL type (the alias payload is an example for this since the alias endpoint is only used to fetch the uuid of an resource defined by an alias). In those circumstances it is okay to use the payload type.
+
+**Sidenote:** Behind the scenes `Payload<...>` is the same as the return type of the endpoint function ([unpromisfied version](https://millsp.github.io/ts-toolbelt/modules/any_await.html) and [without null](https://www.typescriptlang.org/docs/handbook/utility-types.html#nonnullabletype)). In this example we have:
 
 ```ts
 import { A } from 'ts-toolbelt'
@@ -58,8 +60,6 @@ type Payload<"serlo", "getAlias"> = NonNullable<
   >
 >
 ```
-
-**Note:** Normally the payload and the model type (see later section) are the same and thus there is no need to to use `Payload<...>` in tests or resolver function. The usage of `Model<...>` is recommended. However some payloads / endpoints are only used internally and their results are never exposed in a GraphQL type (the alias payload is an example for this since the alias endpoint is only used to fetch the uuid of an resource defined by an alias). In those circumstances it is okay to use the payload type.
 
 # GraphQL types
 
