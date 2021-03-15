@@ -161,7 +161,7 @@ type Model<"AbstractUuid"> = Model<"Article"> | Model<"ArticleRevision"> | Model
 ```ts
 export resolvers: Resolvers = {
   ArticleRevision: {
-    author(parent /* is of type Model<"ArticleRevision"> */) {
+    async author(parent /* is of type Model<"ArticleRevision"> */) {
       ...
       return result // must be of type Model<"User">
     }
@@ -189,7 +189,9 @@ export const resolvers: Resolvers = {
 
 With this type you get a basic type checking (Do your resolver functions and objects have the right name? Do you return the right model type?). However this type does not check whether you have defined all resolver functions which are necessary. In order to also achieve more type safety you can use on of the following type helpers.
 
-## The `Queries<...>` type helper
+**Sidenote:** You can always use `Resolvers` regardless of the resolvers you want to implement. Use it when our type system confuses you! (For example when you just started in this project or when you are new to TypeScript). We can always narrow the type down to a better type in the future.
+
+## The `Queries<P>` type helper
 
 When you want to implement some of the query endpoints you can use the `Queries<...>`. As an argument you give all properties you want to implement as a union of string types. An example:
 
@@ -198,14 +200,14 @@ import { Queries } from '~/internals/graphql'
 
 export resolvers: Queries<"activeAuthors" | "activeDonors" | "activeReviewers"> = {
   Query: {
-    activeAuthors(_parent, args, { dataSources }) { ... },
-    activeDonors(_parent, args, { dataSources }) { ... },
-    activeReviewers(_parent, args, { dataSources }) { ... },
+    async activeAuthors(_parent, args, { dataSources }) { ... },
+    async activeDonors(_parent, args, { dataSources }) { ... },
+    async activeReviewers(_parent, args, { dataSources }) { ... },
   }
 }
 ```
 
-## The `Mutations<...>` type helper
+## The `Mutations<M>` type helper
 
 We use namespaces for mutations (following [this best practise](https://graphql-rules.com/rules/mutation-namespaces/)). So in GraphQL we define something like
 
@@ -230,12 +232,26 @@ export resolvers: Mutations<"thread"> = {
     thread: createMutationNamespace()
   },
   ThreadMutation: {
-    createComment(_parent, args, { dataSources }): { ... },
-    createThread(_parent, args, { dataSources }): { ... },
+    async createComment(_parent, args, { dataSources }): { ... },
+    async createThread(_parent, args, { dataSources }): { ... },
   }
 }
 ```
 
 Now typescript will check whether you have implement all resolver functions in the mutation namespace.
 
-## The `TypeResolvers<...>` type helper
+## The `TypeResolvers<T>` type helper
+
+When you want to implement all resolver functions for a certain GraphQL type you can use the `TypeResolvers<T>` type helper. It will check whether you provided a resolver function for all properties of the GraphQl type which are not covered by the model type. As an argument you need to provide the GraphQL type in `~/types':
+
+```ts
+import { TypeResolvers } from '~/internals/graphql'
+import { ArticleRevision } from '~/types'
+
+export resolvers: TypeResolvers<ArticleRevision> = {
+  ArticleRevision: {
+    async author(parent) { ... },
+    async threads(parent) { ... },
+  }
+}
+```
