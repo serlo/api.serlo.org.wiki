@@ -181,6 +181,10 @@ export resolvers: Resolvers = {
 
 **Sidenote:** The most important service we have is the database layer and since we have control over it we tend to design it in a way that the payload of an endpoint equals the model type of the requested object. This is the reason why you will use `Model<...>` more often than `Payload<...>`. When you want to add a new functionality start with designing the model type and from it you can design the endpoint of the database layer.
 
+## Registering new model types
+
+In order to register new model types you need to include them to the `Models` interface in `~/model/types.ts`.
+
 # Resolver types
 
 [Resolver functions](https://www.apollographql.com/docs/apollo-server/data/resolvers/) are used to dynamically compute properties which are missing in the model type of a GraphQL type. Resolvers are defined in [`~/schema`](https://github.com/serlo/api.serlo.org/tree/master/src/schema). We have type helpers which will help you to check whether your resolver functions are right.
