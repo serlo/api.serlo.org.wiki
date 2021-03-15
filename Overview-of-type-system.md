@@ -255,3 +255,34 @@ export resolvers: TypeResolvers<ArticleRevision> = {
   }
 }
 ```
+
+**Sidenote:** This is the only type helper where you need to provide the GraphQL type and not its name to the type helper. This has internal reasons for the implementation of this type helper since we miss a feature to get the GraphQL type when it's name is given.
+
+## The `InterfaceResolvers<I>` type helper
+
+In order to implement the `__resolveType()` resolver function of a GraphQL union or interface you can use the `InterfaceResolvers<"...">` type helper. You need to provide the name of the interface as an argument:
+
+```ts
+import { InterfaceResolvers } from '~/internals/graphql'
+
+export const resolvers: InterfaceResolvers<"AbstractUuid"> = {
+  AbstractUuid: {
+    __resolveType(...) { ... }
+  }
+}
+```
+
+## Combine multiple resolvers
+
+Normally you do want to combine multiple of the above resolver types. This is possible with the [`&` type operator](https://www.typescriptlang.org/docs/handbook/2/objects.html#intersection-types). For `~/schema/thread/resolvers.ts` we can define
+
+```ts
+export const resolvers: InterfaceResolvers<'ThreadAware'> &
+  Mutations<'thread'> &
+  TypeResolvers<Thread> &
+  TypeResolvers<Comment> = {
+    ...
+}
+```
+
+In this example we want to implement the resolver functions for the interface `ThreadAware` (= `InterfaceResolvers<'ThreadAware'>`), the resolver functions for the GraphQL types `Thread` and `Comment` (= `TypeResolvers<Thread> & TypeResolvers<Comment>`) and all mutation resolver functions in the namespace `thread` (= `Mutations<'thread'>`).
