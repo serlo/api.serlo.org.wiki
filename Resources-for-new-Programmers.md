@@ -9,6 +9,9 @@ This page includes various resources that were recommended from our community to
 The first point of contact for Typescript is the [Typescript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html). Typescript can be challenging to learn, so don't be discouraged if some of the concepts are difficult to grasp. The handbook is also worth re-visiting after some hands-on programming experience. 
 [This video](https://www.youtube.com/watch?v=NjN00cM18Z4&t=2414s) is helpful if you already have some experience with JavaScript.
 
+# Rust
+ * [The official Rust landing page](https://www.rust-lang.org/learn) is a great place to get started. It contains a guide ('the book'), a course and examples.
+
 # Test Driven Development
  * [This article](https://medium.com/javascript-scene/tdd-changed-my-life-5af0ce099f80) is a very helpful introduction. I also recommend other articles by the same author.
  * [This video](https://www.youtube.com/watch?v=AoIfc5NwRks) also contains helpful concepts of TDD
