@@ -89,7 +89,7 @@ export resolvers: TypeResolvers<ArticleRevision> = {
 
 ## The `InterfaceResolvers<I>` type helper
 
-In order to implement the `__resolveType()` resolver function of a GraphQL union or interface you can use the `InterfaceResolvers<"...">` type helper. You need to provide the name of the interface as an argument, as you can see here:
+In order to implement the `__resolveType()` resolver function of a [GraphQl union or interface](https://www.apollographql.com/docs/apollo-server/schema/unions-interfaces/) you can use the `InterfaceResolvers<"...">` type helper. You need to provide the name of the interface as an argument, as you can see here:
 
 ```ts
 import { InterfaceResolvers } from '~/internals/graphql'
