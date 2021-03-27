@@ -46,3 +46,20 @@ In order to have a mechanism to update cache values regulary we use the [stale-w
 To do so we put the cache key in a [job queue](https://github.com/serlo/api.serlo.org/blob/master/src/internals/swr-queue.ts) of cache entries which need to be updated. There is a list of [`swr queue workers`](https://github.com/serlo/api.serlo.org/blob/master/src/internals/swr-queue-worker.ts) which take a key from this queue and update it. With this architecture we perform update requests in sequence and not paralell in case a lot of cache keys get stale at once. Therefore we do not overload the database layer and the database with a lot of requests at once. So the algorithm is like this:
 
 ![](https://user-images.githubusercontent.com/1327215/112725258-931b6d00-8f17-11eb-87f7-07b5330ca416.png)
+
+## Update cache values manually
+
+Even with the above mechanism we end with invalid cache entries due to bugs or other reasons. When a user of reports such an error we might want to react instantly and we do not want to wait until the cache entry gets updated. In those cases you can update the cache manually. Herfore you can perform directly a query against the `_removeCache` endpoint:
+
+1. Go to https://serlo.org and log in
+2. Go to https://de.serlo.org/___graphql and perform the following request
+
+```graphql
+mutation {
+  _removeCache(key: "<cache key you want to delete>")
+} 
+```
+
+Have a look at the definition for the service endpoint (like [`serlo.ts`](https://github.com/serlo/api.serlo.org/blob/2e916a6e23d08ad2484213322ef3d08aa69f10a0/src/model/serlo.ts#L109-L111)) to see what the cache key for a particular ressource is.
+
+Note that we have allowed this only for software developers at serlo.org When you do not have permissions to remove an invalid cache go to https://community.serlo.org/channel/feature-requests-and-bugs and make a request in this channel.
