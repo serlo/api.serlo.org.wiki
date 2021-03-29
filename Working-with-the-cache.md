@@ -52,7 +52,7 @@ To do so we put the cache key in a [job queue](https://github.com/serlo/api.serl
 Even with the above mechanism we end with invalid cache entries due to bugs or other reasons. When a user of reports such an error we might want to react instantly and we do not want to wait until the cache entry gets updated. In those cases you can update the cache manually. Herfore you can perform directly a query against the `_removeCache` endpoint:
 
 1. Go to https://serlo.org and log in
-2. Go to https://de.serlo.org/___graphql and perform the following request
+2. Go to https://frontend.serlo.org/___graphql and perform the following request
 
 ```graphql
 mutation {
