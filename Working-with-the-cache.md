@@ -14,7 +14,18 @@ Congratulations! :smile: We have a cache and once we have stored a response in i
 
 ## Updating the cache for mutations
 
+Each mutation changes something. Thus, most mutations need to be reflected in an update of the cache as well. Therefore the `createMutation()` function for service endpoints in the model has the possibility to specify a `updateCache()` function. This function is called after the mutation with the given arguments of the mutation and the returned value of the mutation in order to update the cache:
 
+```ts
+createThread = createMutation({
+  ...
+  updateCache({ payload, value }) {
+    // implement updates of the cache here
+  }
+})
+```
+
+See https://github.com/serlo/api.serlo.org/blob/master/src/model/serlo.ts for some examples.
 
 ## Listeners at legacy serlo.org
 
