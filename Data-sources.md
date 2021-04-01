@@ -42,7 +42,7 @@ To create such endpoints we have two helper functions: [`createQuery()`](https:/
 To create a query endpoint you can call:
 
 ```ts
-queryFunction = createQuery({ 
+const queryFunction = createQuery({ 
   getCurrentValue(payload, previousValue) {
 
   },
@@ -62,9 +62,27 @@ Options:
 * `getKey()` is a function which maps the request to a unique key which is used for our cache. Note that the generated key needs to be unique over all endpoints.
 * `getPayload()` maps a key back to the payload. Since also keys of other endpoints are passed to it, it returns an [`Option`](https://gcanti.github.io/fp-ts/modules/Option.ts.html). Return `O.none` when the key does not belong to this endpoint and `O.some(payload)` otherwise.
 * `decoder` the io-ts decoder which is used to check whether the return value of `getCurrentValue()` or the value in the cache has the right type.
-* `enableSwr`: Set this to `true` when you want to enable SWR updates for this endpoint.
-* `maxAge`: The maximum age after which cached values are considered to be stale
-* `swrFrequency`: Probability with which a background update of a stale value is triggered.
+* `enableSwr` (optional): Set this to `true` when you want to enable SWR updates for this endpoint.
+* `maxAge` (optional): The maximum age after which cached values are considered to be stale
+* `swrFrequency` (optional): Probability with which a background update of a stale value is triggered.
+
+## `createMutation()`
+
+You can create a mutation with
+
+```ts
+const mutationFunction = createMutationFunction({
+  mutate(payload) { ... },
+  updateCache(payload, newValue) { ... },
+  decoder: ...
+})
+```
+
+Options:
+
+* `mutate()` performs the mutation requests. `payload` is a dictionary holding the arguments passed from the resolver function.
+* `updateCache()` (optional) is performed after a successful mutation. You can specify in this function necessary updates to the cache (the `setCache()` function of query endpoints is really useful here).
+* `decoder` is a io-ts decoder for checking the response of the mutation for being of a certain type. 
 
 # How to add new data sources
 
