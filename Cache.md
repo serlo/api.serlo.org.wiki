@@ -58,7 +58,7 @@ To do so we put the cache key in a [job queue](https://github.com/serlo/api.serl
 
 ![](https://user-images.githubusercontent.com/1327215/112725258-931b6d00-8f17-11eb-87f7-07b5330ca416.png)
 
-To be able to control the flow of request and not overwhelm the SWR queue, we decided to implement a parameter that lets us limit the percentage of stale cache keys that actually get put on the queue. For example: if it is set to 10%, only 10% of requests get put on the queue. It can be activated in times of high requests and deactivated when it is no longer necessary. 
+To be able to control the flow of request and not overwhelm the backends with update requests, we decided to implement a parameter `swrFrequency` that lets us limit the percentage of stale cache keys that actually get put on the queue. For example: If it is set to 10%, only 10% a stale value is requested it is put on the queue. It can be activated in times of high requests and deactivated when it is no longer necessary. 
 
 ## Update cache values manually
 
