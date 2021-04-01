@@ -1,4 +1,4 @@
-After you have read the [introduction to api.serlo.org](https://github.com/serlo/api.serlo.org/wiki/An-introduction-to-api.serlo.org) and [an overview to it's architecture](https://github.com/serlo/api.serlo.org/wiki/Architecture) we have everything we need to understand how a GraphQL request is resolved. Let's take the following request:
+After you have read the [introduction to api.serlo.org](https://github.com/serlo/api.serlo.org/wiki/Introduction) and [an overview to it's architecture](https://github.com/serlo/api.serlo.org/wiki/Architecture) we have everything we need to understand how a GraphQL request is resolved. Let's take the following request:
 
 ```
 query {
