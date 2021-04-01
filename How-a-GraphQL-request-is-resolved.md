@@ -1,6 +1,6 @@
 In this article we will look behind the scenes and see what happens when a GraphQL query is resolved by api.serlo.org. To do so you should already have read the [introduction](https://github.com/serlo/api.serlo.org/wiki/An-introduction-to-api.serlo.org).
 
-# GraphQL and model types
+# GraphQL types, model types and resolver functions
 
 ## GraphQL types
 
@@ -59,6 +59,8 @@ You see that instead of `currentRevision` beeing an object of type `ArticleRevis
 
 ### The `Model<"...">` type
 
+TODO: Move to section "Working with model types"
+
 Since we represent internally objects by model types you will use model types in programming much more often then GraphQL types. As you will see in the next section all parent objects of resolver functions will be a model type or a union of model types (for representing GraphQL interfaces and unions). Also the return type of all resolver functions will be model types.
 
 Thus there is the type `Model<"...">` in `~/internals/graphql` which you can use to refer to a model type. As a parameter you give the name of the GraphQL type / union / interface. For example `Model<"Article">` is the model type of the `Article` GraphQL type:
@@ -78,3 +80,43 @@ type Model<"AbstractUuid"> = Model<"Article"> | Model<"ArticleRevision"> | Model
 ```
 
 See https://graphql.org/learn/schema/#interfaces and https://graphql.org/learn/schema/#union-types for an introduction about GraphQL unions / interfaces and https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types for an introduction about union types in TypeScript.
+
+## Resolver functions
+
+Since model types are not the same as GraphQL types we need functions which can dynamically calculate the properties of a GraphQL type which are missing in the model. These functions are called *resolver functions*. In the above example we need a special function `currentRevision()` since we have decided that the current revision of an article shall be calculated "on the fly" when a GraphQL request is made. Those functions live inside the special object `resolvers` which holds all resolver functions of all GraphQL types:
+
+```ts
+const resolvers = {
+  Article: {
+    currentRevision(parent, args, context) {
+      ...
+    }
+  }
+}
+```
+
+The `parent` will be the model object of the current article. For example the object `{ id: 123, currentRevisionId: 456, ... }` might be passed as `parent` to `currentRevision`. `args` are arguments which might be passed to the GraphQL request for this particular property (see https://graphql.org/learn/queries/#arguments ). Since `currentRevision` has no arguments defined in our schema it will be an empty object `{}` at runtime. `context` is a dictionary with helper objects for calculating the property. For example `context` will have a `dataSources` object which which requests to the used services can be made (see https://github.com/serlo/api.serlo.org/wiki/Payloads-and-Interaction-with-our-database-server ).
+
+Since the property `currentRevision` is defined by
+
+```graphql
+type Article {
+  currentRevision: ArticleRevision
+  ...
+}
+```
+
+the return type of the resolver function `currentRevision()` need to be the model type of `ArticleRevision` or `null` (Note that there is no exclamation mark `!` after `ArticleRevision` in the GraphQL schema and thus the property can be `null`). An implementation of `currentRevision()` is:
+
+```ts
+const resolvers = {
+  Article: {
+    async currentRevision(parent, _args, { dataSources }) {
+      if (parent.currentRevisionId === null) return null
+      return await dataSources.serlo.getUuid({ id: parent.currentRevisionId })
+    }
+  }
+}
+```
+
+So in case `currentRevsionId` is not `null` we make a request to the database layer to resolve the uuid of the revision. We have programmed the database layer in a way that it already returns the model type for each uuid so that in this case the model type of an article revision is returned.
