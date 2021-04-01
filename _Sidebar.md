@@ -8,7 +8,9 @@
 
 ### api.serlo.org
 
-* [Introduction to api.serlo.org](https://github.com/serlo/api.serlo.org/wiki/An-introduction-to-api.serlo.org)
+* [Introduction to api.serlo.org](https://github.com/serlo/api.serlo.org/wiki/Introduction)
+* [Overview of architecture](https://github.com/serlo/api.serlo.org/wiki/Architecture)
+* [How a GraphQL request is resolved](https://github.com/serlo/api.serlo.org/wiki/How-a-GraphQL-request-is-resolved)
 * [Payloads and Interaction with our database server](https://github.com/serlo/api.serlo.org/wiki/Payloads-and-Interaction-with-our-database-server)
 * [Resolvers](https://github.com/serlo/api.serlo.org/wiki/Resolvers)
 * [Working with the cache](https://github.com/serlo/api.serlo.org/wiki/Working-with-the-cache)
