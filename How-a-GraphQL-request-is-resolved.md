@@ -149,16 +149,51 @@ Now Apollo Server has collected all necessary data and can return as a result th
 While resolving the query the following happens
 
 ```
-position in query        | state of Apollo Server | resolver function call | result of resolver function
---------------------------------------------------------------------------------------------------------
-query {                  | model object: {}       | Query.uuid(            | {
-→ uuid(alias: ...) {     | type: "Query"          |   parent = {},         |   __typename: "Article",
-    ... on Article {     |                        |   args = {             |   id: 
-      currentRevision {  |                        |     alias: {           |
-        title            |                        |       instance: "en",  |
-        content          |                        |       path: "/comm...",|
-      }                  |                        |     }                  |
-    }                    |                        |   },                   |
-  }                      |                        |   context              |
-}                        |                        | )                      |
------------------------------------------------------------------------------
+position in query        | state of Apollo Server     | resolver function call      | result of resolver function
+------------------------------------------------------------------------------------------------------------------
+query {                  | model object: {}           | Query.uuid(                 | {
+→ uuid(alias: ...) {     | type: "Query"              |  parent = {},               |   __typename: "Article",
+    ... on Article {     |                            |  args = {                   |   id: 41297,
+      currentRevision {  |                            |   alias: {                  |   currentRevisionId: 44855,
+        title            |                            |    instance: "en",          |   ...
+        content          |                            |    path: "/communit...",    | }
+      }                  |                            |   }                         |
+    }                    |                            |  },                         |
+  }                      |                            |  context                    |
+}                        |                            | )                           |
+------------------------------------------------------------------------------------------------------------------
+query {                  | model object: {            | AbstractUuid.__resolveType( | "Article"
+  uuid(alias: ...) {     |  __typename: "Article",    |  parent = {                 |
+  → ... on Article {     |  id: 41297,                |   __typename: "Article",    |
+      currentRevision {  |  currentRevisionId: 44855, |   id: 41297,                |
+        title            | }                          |   currentRevisionId: 44855, |
+        content          | type: "AbstractUuid"       |  }                          |
+      }                  |                            | )                           |
+    }                    |                            |                             |
+  }                      |                            |                             |
+}                        |                            |                             |
+------------------------------------------------------------------------------------------------------------------
+query {                  | model object: {            | Article.currentRevision(    | {
+  uuid(alias: ...) {     |  __typename: "Article",    |  parent = {                 |  __typename: "ArticleRevision",
+    ... on Article {     |  id: 41297,                |   __typename: "Article",    |  id: 44855,
+    → currentRevision {  |  currentRevisionId: 44855, |   id: 41297,                |  title: "Multipl...",
+        title            | }                          |   currentRevisionId: 44855, |  content: "..."
+        content          | type: "Article"            |  }                          |  ...
+      }                  |                            |  args = {},                 | }
+    }                    |                            |  context                    |
+  }                      |                            | )                           |
+}                        |                            |                             |
+------------------------------------------------------------------------------------------------------------------
+query {                  | model object: {            | no resolver function call   | "...",
+  uuid(alias: ...) {     |  __typename:               | necessary since property    |
+    ... on Article {     |    "ArticleRevision",      | be retrieved from model     |
+      currentRevision {  |  title: "Multipl...",      | object                      |
+        title            |  content: "..."            |                             |
+      → content          |  ...                       |                             |
+      }                  | }                          |                             |
+    }                    |                            |                             |
+  }                      |                            |                             |
+}                        |                            |                             |
+
+------------------------------------------------------------------------------------------------------------------
+```
