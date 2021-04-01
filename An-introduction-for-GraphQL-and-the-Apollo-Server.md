@@ -29,3 +29,88 @@ In order to understand this repository we need to repeat the role of api.serlo.o
 api.serlo.org uses different other APIs of services. Such services are for example the database layer (which gives an API to our database) or the Google Spreadsheet API (we store the IDs of donors in a special spreadsheet). So api.serlo.org unifies the APIs of all used services into a single one. Therefore clients of Serlo only need to deal with api.serlo.org:
 
 ![Software architecture of Serlo](https://user-images.githubusercontent.com/1327215/110949877-6bd37600-8343-11eb-87dc-cfd86394bf12.png)
+
+# An example of a GraphQL endpoint
+
+The starting point of each GraphQL request is either a query (reading / getting something) or a mutation (writing / changing something). An example for a query endpoint is `uuid`:
+
+```graphql
+type Query {
+  uuid(alias: { instance: Instance, path: String }): AbstractUuid
+}
+
+enum Instance {
+  en,
+  de,
+  ...
+}
+```
+
+Given a resource by specifying the path of the URL and the instance (= subdomain) of the URL it returns an `AbstractUuid` object. `AbstractUuid` might be an article, a course, a user or some other objects which can be rendered individually at our site. Here `AbstractUuid` is an interface type which all other types like `Article`, `Course`, etc implement:
+
+```graphql
+interface AbstractUuid {
+  id: Int!
+  ...
+}
+
+type Article implements AbstractUuid {
+  id: Int!
+  currentRevision: ArticleRevision
+  ...
+}
+
+type ArticleRevision implements AbstractUuid {
+  id: Int!
+  title: String!
+  content: String!
+  ...
+}
+```
+
+Let's say we want to request the current title and content of the page https://en.serlo.org/community/41297/multiplying-decimal-fractions From the URL we can deduce the instance (= subdomain) and the path:
+
+```
+                                         path 
+                    ----------------------------------------------
+https://en.serlo.org/community/41297/multiplying-decimal-fractions
+        --
+      instance
+```
+
+Thus we can make the request
+
+```graphql
+query {
+  uuid(
+    alias: {
+      instance: en
+      path: "/community/41297/multiplying-decimal-fractions"
+    }
+  ) {
+    ... on Article {
+      currentRevision {
+        title
+        content
+      }
+    }
+  }
+}
+```
+
+We get the result with the current title and content
+
+```json
+{
+  "data": {
+    "uuid": {
+      "currentRevision": {
+        "title": "Multiplying decimal fractions",
+        "content": "[[{\"col\":24,\"content\":\"## Procedure\"}],[{\"col\":16,\"content\":\"1. Ignore ..."
+      }
+    }
+  }
+}
+```
+
+You can test the request by yourself at https://api.serlo.org/___graphql
