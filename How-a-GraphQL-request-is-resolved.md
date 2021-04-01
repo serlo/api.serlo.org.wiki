@@ -18,7 +18,8 @@ query {
 }
 ```
 
-# 1. Resolve uuid
+# Resolving the request step by step
+## 1. Resolve uuid
 
 Since we have a query request we start at the resolver function `uuid()` of `Query`. So the following function is called:
 
@@ -58,7 +59,7 @@ The database layer will respond with the model object of the article which is re
 }
 ```
 
-# 2. Resolve type via `__resolveType()`
+## 2. Resolve type via `__resolveType()`
 
 In the GraphQL schema we have defined that the `uuid` endpoint has the type `AbstractUuid`:
 
@@ -82,7 +83,7 @@ export const resolvers = {
 
 As you can see `__resolveType()` returns the property `__typename` of the passed object. In this case we have the object `{ __typename: "Article", id: 41297, ... }` from `uuid()` before as the argument `uuid` and thus the String `"Article"` is returned. Now Apollo Server knows that `{ __typename: "Article", id: 41297, ... }` shall represent an `Article` an can proceed with the GraphQL request.
 
-# 3. Resolve `currentRevision`
+## 3. Resolve `currentRevision`
 
 Apollo Server now knows that `{ __typename: "Article", id: 41297, currentRevisionId: 44855, ... }` represent an article. Since we have defined a resolver function `Article.currentRevision()` Apollo Server knows that this property shall be calculated dynamically. Thus it passes the object to this resolver function as `parent`:
 
@@ -122,7 +123,7 @@ The response will be something like:
 
 This is returned as an result of `currentRevision()`.
 
-# 4. Resolve `title` and `content`
+## 4. Resolve `title` and `content`
 
 Since we have already stated in GraphQL that the property `currentRevision` of `Article` is of type `ArticleRevision` Apollo server already knows the returned object has the concrete type `ArticleRevision`. Due to the made request the properties `title` and `content` shall be resolved.
 
@@ -142,3 +143,22 @@ Now Apollo Server has collected all necessary data and can return as a result th
   }
 }
 ```
+
+# Summary
+
+While resolving the query the following happens
+
+```
+position in query        | state of Apollo Server | resolver function call | result of resolver function
+--------------------------------------------------------------------------------------------------------
+query {                  | model object: {}       | Query.uuid(            | {
+→ uuid(alias: ...) {     | type: "Query"          |   parent = {},         |   __typename: "Article",
+    ... on Article {     |                        |   args = {             |   id: 
+      currentRevision {  |                        |     alias: {           |
+        title            |                        |       instance: "en",  |
+        content          |                        |       path: "/comm...",|
+      }                  |                        |     }                  |
+    }                    |                        |   },                   |
+  }                      |                        |   context              |
+}                        |                        | )                      |
+-----------------------------------------------------------------------------
