@@ -8,7 +8,7 @@
 
 ### api.serlo.org
 
-* [Introduction](https://github.com/serlo/api.serlo.org/wiki/An-Introduction-into-the-Apollo-Server)
+* [Introduction](https://github.com/serlo/api.serlo.org/wiki/An-introduction-to-GraphQL-and-the-Apollo-Server)
 * [Payloads and Interaction with our database server](https://github.com/serlo/api.serlo.org/wiki/Payloads-and-Interaction-with-our-database-server)
 * [Resolvers](https://github.com/serlo/api.serlo.org/wiki/Resolvers)
 * [Working with the cache](https://github.com/serlo/api.serlo.org/wiki/Working-with-the-cache)
