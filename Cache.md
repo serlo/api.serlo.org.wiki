@@ -58,6 +58,8 @@ To do so we put the cache key in a [job queue](https://github.com/serlo/api.serl
 
 ![](https://user-images.githubusercontent.com/1327215/112725258-931b6d00-8f17-11eb-87f7-07b5330ca416.png)
 
+To be able to control the flow of request and not overwhelm the SWR queue, we decided to implement a parameter that lets us limit the percentage of stale cache keys that actually get put on the queue. For example: if it is set to 10%, only 10% of requests get put on the queue. It can be activated in times of high requests and deactivated when it is no longer necessary. 
+
 ## Update cache values manually
 
 Even with the above mechanism we can end up with invalid cache entries due to bugs or other reasons. When a user of reports such an error we might want to react instantly and not want to wait until the cache entry gets updated. In those cases you can update the cache manually. In order to do this you can perform a query directly against the `_removeCache` endpoint:
