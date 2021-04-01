@@ -12,6 +12,6 @@
 * [Overview of architecture](https://github.com/serlo/api.serlo.org/wiki/Architecture)
 * [How a GraphQL request is resolved](https://github.com/serlo/api.serlo.org/wiki/How-a-GraphQL-request-is-resolved)
 * [Working with the cache](https://github.com/serlo/api.serlo.org/wiki/Cache)
-* [Payloads and Interaction with our database server](https://github.com/serlo/api.serlo.org/wiki/Payloads-and-Interaction-with-our-database-server)
+* [Data sources](https://github.com/serlo/api.serlo.org/wiki/Data-sources)
 * [Resolvers](https://github.com/serlo/api.serlo.org/wiki/Resolvers)
 * [Overview of type system](https://github.com/serlo/api.serlo.org/wiki/Overview-of-type-system)
