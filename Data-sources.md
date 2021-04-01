@@ -2,6 +2,7 @@
 
 * You need to understand the package [io-ts](https://github.com/gcanti/io-ts/blob/master/index.md). We refer to those objects as *decoders*.
 * You need to understand our [cache system](https://github.com/serlo/api.serlo.org/wiki/Cache).
+* When you want to add new endpoints you need to know how to work with [node-fetch](https://github.com/node-fetch/node-fetch).
 
 # What is a data source?
 
@@ -36,6 +37,8 @@ Service endpoints can be divided into two different types:
 * *mutation requests:* Mutation requests ask to change / update some data or to create new objects. They are "write" operations. Thus they are not cached but due to them a cache value might need to be updated.
 
 To create such endpoints we have two helper functions: [`createQuery()`](https://github.com/serlo/api.serlo.org/blob/master/src/internals/model/query.ts) and [`createMutation()`](https://github.com/serlo/api.serlo.org/blob/master/src/internals/model/mutation.ts). They both receive a dictionary with configuration arguments and create an endpoint from them.
+
+All services we use are implement [REST interfaces](https://en.wikipedia.org/wiki/Representational_state_transfer). Here we use [node-fetch](https://github.com/node-fetch/node-fetch) for implementing the requests.
 
 ## `createQuery()`
 
