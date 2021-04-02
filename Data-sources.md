@@ -54,13 +54,19 @@ Have a look in the source code of each data source to see which functions they h
 Each endpoint function has it's own decoder defined which is used to check whether the returned object of the service is valid. Sometimes it is necessary that to narrow down this type. Here you can use the `_querySpec.getWithDecoder()` with which you can specify the decoder which shall be used. When you know that you want to request a user you can write:
 
 ```ts
-const user = dataSources.serlo.getUuid._querySpec.getWithDecoders({ id: ... }, { customDecoder: ... })
+const user = dataSources.serlo.getUuid._querySpec.getWithDecoders(
+  { id: ... },
+  { customDecoder: ... }
+)
 ```
 
 There is also a variant `_querySpec.getWithDecoders()` where you can specify a backup decoder in case the first decoder does not match:
 
 ```ts
-const user = dataSources.serlo.getUuid._querySpec.getWithDecoders({ id: ... }, { customDecoder1: ..., customDecoder2: ... })
+const user = dataSources.serlo.getUuid._querySpec.getWithDecoders(
+  { id: ... },
+  { customDecoder1: ..., customDecoder2: ... }
+)
 ```
 
 With `_querySpec.setCache()` you can update the cache of an uuid. As a paramater you give either a `payload` (for updating one value) or `payloads` for updating multiple values. You also give either a `value` directly or a update function `getValue(currentValue)`:
