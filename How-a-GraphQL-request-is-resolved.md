@@ -33,9 +33,9 @@ const resolvers = {
 }
 ```
 
-Since we have just started to resolve the GraphQL request the passed parent object for `_parent` is `{}` (the underscore in the variable name says that we do not want to use this variable). `args` hold the arguments given to `uuid` in the query. In our example `args` will be `{ alias: { instance: "en", path: "/community/41297/multiplying-decimal-fractions"`. `dataSources` give us access to our data sources.
+Since we have just started to resolve the GraphQL request the passed parent object for `_parent` is `{}` (the underscore in the variable name says that we do not want to use this variable). `args` hold the arguments given to `uuid` in the query. In our example `args` will be `{ alias: { instance: "en", path: "/community/41297/multiplying-decimal-fractions" } }`. `dataSources` gives access to our data sources.
 
-You can find the actual code for `uuid()` at https://github.com/serlo/api.serlo.org/blob/master/src/schema/uuid/abstract-uuid/resolvers.ts In our case it will look into the path `/community/41297/multiplying-decimal-fractions` and see that it already contains the uuid `41297` of the requested article. This id is used to request the article model object with `dataSources.serlo.getUuid({ id: 41297 })`.
+You can find the actual code for `uuid()` at https://github.com/serlo/api.serlo.org/blob/master/src/schema/uuid/abstract-uuid/resolvers.ts In our case it will look into the path `/community/41297/multiplying-decimal-fractions` and sees that it already contains the uuid `41297` of the requested article. This id is used to request the article model object with `dataSources.serlo.getUuid({ id: 41297 })`.
 
 Now the `serlo` data source will make the following request to the database layer:
 
@@ -81,7 +81,7 @@ export const resolvers = {
 }
 ```
 
-As you can see `__resolveType()` returns the property `__typename` of the passed object. In this case we have the object `{ __typename: "Article", id: 41297, ... }` from `uuid()` before as the argument `uuid` and thus the String `"Article"` is returned. Now Apollo Server knows that `{ __typename: "Article", id: 41297, ... }` shall represent an `Article` an can proceed with the GraphQL request.
+As you can see `__resolveType()` returns the property `__typename` of the passed object. In this case we have the object `{ __typename: "Article", id: 41297, ... }` from the last step as the argument `uuid` and thus the string `"Article"` is returned. Now Apollo Server knows that `{ __typename: "Article", id: 41297, ... }` shall represent an `Article` an can proceed with the GraphQL request.
 
 ## 3. Resolve `currentRevision`
 
@@ -121,15 +121,15 @@ The response will be something like:
 }
 ```
 
-This is returned as an result of `currentRevision()`.
+This is returned as the result of `currentRevision()`.
 
 ## 4. Resolve `title` and `content`
 
-Since we have already stated in GraphQL that the property `currentRevision` of `Article` is of type `ArticleRevision` Apollo server already knows the returned object has the concrete type `ArticleRevision`. Due to the made request the properties `title` and `content` shall be resolved.
+Since we have already stated in GraphQL that the property `currentRevision` of `Article` is of type `ArticleRevision` Apollo server already knows the returned object has the concrete type `ArticleRevision`. Thus the properties `title` and `content` can be resolved.
 
 Since there are no resolver functions `ArticleRevision.title()` nor `ArticleRevision.content()` and the model object `{ __typename: "ArticleRevision", id: 44855, title: "Multiplying decimal fractions", ... }` already have the properties `title` and `content` these values are returned.
 
-Now Apollo Server has collected all necessary data and can return as a result the JSON:
+Now Apollo Server has collected all necessary data and can return as a result the JSON data:
 
 ```json
 {
@@ -146,7 +146,7 @@ Now Apollo Server has collected all necessary data and can return as a result th
 
 # Summary
 
-While resolving the query the following happens
+While resolving the query the following happens:
 
 ```
 position in query        | state of Apollo Server     | resolver function call      | result of resolver function
