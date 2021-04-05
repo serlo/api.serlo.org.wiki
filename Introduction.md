@@ -9,7 +9,7 @@ We decided to use Apollo Server for the following reasons:
 
 # Requirements
 
-Before you start reading this document you should already have a basic understanding about the Apollo Server and GraphQL. The following sites are a perfect introduction which you should read before continuing in this documentation:
+Before you start reading this document you should already have a basic understanding about the Apollo Server and GraphQL. The following sites are a perfect introduction:
 
 * Understanding GraphQL:
     * [Introduction to GraphQL](https://graphql.org/learn/)
@@ -20,11 +20,11 @@ Before you start reading this document you should already have a basic understan
     * [Unions and Interfaces](https://www.apollographql.com/docs/apollo-server/schema/unions-interfaces/)
     * [Resolvers](https://www.apollographql.com/docs/apollo-server/data/resolvers/)
 
-*Note:* Apollo Server also uses [data sources](https://www.apollographql.com/docs/apollo-server/data/data-sources/). However we have decided to use our own way to define data sources which gives us a better control over the cache handling.
+*Note:* Apollo Server document another way to implement [data sources](https://www.apollographql.com/docs/apollo-server/data/data-sources/) as we do. We have decided to use our own implementation in order to have a better control over the cache handling.
 
 # Repetition: The API in Serlo's software architecture
 
-In order to understand this repository we need to repeat the role of api.serlo.org in the software architecture of Serlo. The job of api.serlo.org is to provide a unified API to Serlo which clients like our frontend (frontend.serlo.org) or bots can use to access or modify our (learning) content. Thereby clients access the API via GraphQL.
+In order to understand this repository we need to repeat the role of api.serlo.org in the software architecture of Serlo. The job of api.serlo.org is to provide a unified API to Serlo which clients like our frontend (frontend.serlo.org) or bots can use to access or modify our (learning) content. Thereby clients access the API via [GraphQL](https://de.wikipedia.org/wiki/GraphQL).
 
 api.serlo.org uses different other APIs of services. Such services are for example the database layer (which gives an API to our database) or the Google Spreadsheet API (we store the IDs of donors in a special spreadsheet). So api.serlo.org unifies the APIs of all used services into a single one. Therefore clients of Serlo only need to deal with api.serlo.org:
 
@@ -46,7 +46,7 @@ enum Instance {
 }
 ```
 
-Given a resource by specifying the path of the URL and the instance (= subdomain) of the URL it returns an `AbstractUuid` object. `AbstractUuid` might be an article, a course, a user or some other objects which can be rendered individually at our site. Here `AbstractUuid` is an interface type which all other types like `Article`, `Course`, etc implement:
+Given a resource by specifying the path of the URL and the instance (= subdomain) of the URL it returns an `AbstractUuid` object. `AbstractUuid` might be an article, a course, a user or some other objects which can be rendered individually at our site. Here `AbstractUuid` is an interface type which other types like `Article`, `Course`, etc implement:
 
 ```graphql
 interface AbstractUuid {
@@ -68,7 +68,7 @@ type ArticleRevision implements AbstractUuid {
 }
 ```
 
-Let's say we want to request the current title and content of the page https://en.serlo.org/community/41297/multiplying-decimal-fractions From the URL we can deduce the instance (= subdomain) and the path:
+Let's say we want to request the current title and content of the page https://en.serlo.org/community/41297/multiplying-decimal-fractions. From the URL we can deduce the instance (= subdomain) and the path:
 
 ```
                                          path 
@@ -98,7 +98,7 @@ query {
 }
 ```
 
-We get the result with the current title and content
+This results in a response with the current title and content:
 
 ```json
 {
