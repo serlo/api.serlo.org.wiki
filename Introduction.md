@@ -114,3 +114,6 @@ This results in a response with the current title and content:
 ```
 
 You can test the request by yourself at https://api.serlo.org/___graphql
+
+
+The next article in this series is [this one](https://github.com/serlo/api.serlo.org/wiki/Architecture) about the architecture of the type system.
