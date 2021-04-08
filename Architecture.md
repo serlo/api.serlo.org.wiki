@@ -113,3 +113,5 @@ The above "equations" means that all properties of a GraphQL type are either alr
 
 In order to retrieve data from other services we have *data sources*. A data source abstracts requests to the services and is given by the context variable to the resolver functions. 
 
+
+The next article in this series is [this one](https://github.com/serlo/api.serlo.org/wiki/How-a-GraphQL-request-is-resolved) about how a GraphQl request is resolved.
