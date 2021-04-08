@@ -32,7 +32,7 @@ api.serlo.org uses different other APIs of services. Such services are for examp
 
 # An example of a GraphQL endpoint
 
-The starting point of each GraphQL request is either a query (reading / getting something) or a mutation (writing / changing something). An example for a query endpoint is `uuid`:
+The way clients deal with the API is via the endpoints the API exposes. Clients can send requests to these endpoints. The starting point of each GraphQL request is either a query (reading / getting something) or a mutation (writing / changing something). An example for a query endpoint is `uuid`:
 
 ```graphql
 type Query {
