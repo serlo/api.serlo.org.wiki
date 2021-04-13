@@ -91,7 +91,7 @@ const resolvers = {
 }
 ```
 
-So in case `currentRevsionId` is not `null` we make a request to the database layer to resolve the uuid of the revision. We have programmed the database layer in a way that it already returns the model type for each uuid so that in this case the model type of an article revision is returned. This wiki also contains an [in-depth article](https://github.com/serlo/api.serlo.org/wiki/Resolvers) about Resolvers and their type helpers.
+So in case `currentRevsionId` is not `null` we make a request to the database layer to resolve the uuid of the revision. We have programmed the database layer in a way that it already returns the model type for each uuid so that in this case the model type of an article revision is returned. If you want to know more, this wiki also contains an [in-depth article](https://github.com/serlo/api.serlo.org/wiki/Resolvers) about Resolvers and their type helpers.
 
 # Data Sources
 
