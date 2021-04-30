@@ -25,24 +25,28 @@ createThread = createMutation({
 })
 ```
 
-See https://github.com/serlo/api.serlo.org/blob/master/src/model/serlo.ts for some examples.
+See https://github.com/serlo/api.serlo.org/blob/master/packages/server/src/model/serlo.ts for some examples.
 
 ## Listeners at legacy serlo.org
 
 We are still in the process of migrating from the legacy monolithic serlo.org system to our new infrastructure. Thus there are some mutating requests which are directly handled by the legacy system and which are not passed through the API. In this case the API cannot update its cache directly and needs to be informed otherwise that there has been a change.
 
-For this case the api exposes mutation endpoints for updating the cache, see [`~/schema/cache/types.graphql`](https://github.com/serlo/api.serlo.org/blob/master/src/schema/cache/types.graphql):
+For this case the api exposes mutation endpoints for updating the cache, see [`~/schema/cache/types.graphql`](https://github.com/serlo/api.serlo.org/blob/master/packages/server/src/schema/cache/types.graphql):
 
 ```graphql
 type Mutation {
+  _cache: _cacheMutation!
+}
+
+type _cacheMutation {
   # Updates the cache entry to a certain value
-  _setCache(key: String!, value: JSON!): Boolean
+  set(input: CacheSetInput!): CacheSetResponse!
 
   # Deletes a cache entry so that it need to be refetched
-  _removeCache(key: String!): Boolean
+  remove(input: CacheRemoveInput!): CacheRemoveResponse!
 
   # Forces the API to update some of the follwing keys
-  _updateCache(keys: [String!]!): Boolean
+  update(input: CacheUpdateInput!): CacheUpdateResponse!
 }
 ```
 
@@ -54,7 +58,7 @@ In the legacy serlo.org system there are listeners watching for changes of the d
 
 In order to have a mechanism to update cache values regularly we use the [stale-while-revalidate](https://web.dev/stale-while-revalidate/) algorithm. Here we assign a maximum age for their cache entries to each service endpoint. When a cache value is older than this age, we say that the cache entry is `stale`. We still return it to have fast responses, however, we update the cache entry in the background.
 
-To do so we put the cache key in a [job queue](https://github.com/serlo/api.serlo.org/blob/master/src/internals/swr-queue.ts) of cache entries which need to be updated. There is a list of [`swr queue workers`](https://github.com/serlo/api.serlo.org/blob/master/src/internals/swr-queue-worker.ts) which take a key from this queue and update it. With this architecture we perform update requests in sequence and not parallel in case a lot of cache keys get stale at once. This ensures we do not overload the database layer and the database with a lot of requests at once. So the algorithm is like this:
+To do so we put the cache key in a [job queue](https://github.com/serlo/api.serlo.org/blob/cache-mutation-namespace/packages/server/src/internals/swr-queue.ts) of cache entries which need to be updated. There is a list of [`swr queue workers`](https://github.com/serlo/api.serlo.org/blob/cache-mutation-namespace/packages/server/src/internals/swr-queue-worker.ts) which take a key from this queue and update it. With this architecture we perform update requests in sequence and not parallel in case a lot of cache keys get stale at once. This ensures we do not overload the database layer and the database with a lot of requests at once. So the algorithm is like this:
 
 ![](https://user-images.githubusercontent.com/1327215/112725258-931b6d00-8f17-11eb-87f7-07b5330ca416.png)
 
@@ -73,6 +77,6 @@ mutation {
 } 
 ```
 
-Have a look at the definition for the service endpoint (like [`serlo.ts`](https://github.com/serlo/api.serlo.org/blob/2e916a6e23d08ad2484213322ef3d08aa69f10a0/src/model/serlo.ts#L109-L111)) to see what the cache key for a particular ressource is.
+Have a look at the definition for the service endpoint (like [`serlo.ts`](https://github.com/serlo/api.serlo.org/blob/2e916a6e23d08ad2484213322ef3d08aa69f10a0/src/model/serlo.ts#L109-L111)) to see what the cache key for a particular resource is.
 
 Note that we have allowed this only for software developers at serlo.org. If you do not have permissions to remove an invalid cache go to https://community.serlo.org/channel/feature-requests-and-bugs and make a request in this channel.
