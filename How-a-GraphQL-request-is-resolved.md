@@ -35,7 +35,7 @@ const resolvers = {
 
 Since we have just started to resolve the GraphQL request the passed parent object for `_parent` is `{}` (the underscore in the variable name says that we do not want to use this variable). `args` hold the arguments given to `uuid` in the query. In our example `args` will be `{ alias: { instance: "en", path: "/community/41297/multiplying-decimal-fractions" } }`. `dataSources` gives access to our data sources.
 
-You can find the actual code for `uuid()` at https://github.com/serlo/api.serlo.org/blob/master/src/schema/uuid/abstract-uuid/resolvers.ts In our case it will look into the path `/community/41297/multiplying-decimal-fractions` and sees that it already contains the uuid `41297` of the requested article. This id is used to request the article model object with `dataSources.serlo.getUuid({ id: 41297 })`.
+You can find the actual code for `uuid()` at https://github.com/serlo/api.serlo.org/blob/master/packages/server/src/schema/uuid/abstract-uuid/resolvers.ts In our case it will look into the path `/community/41297/multiplying-decimal-fractions` and sees that it already contains the uuid `41297` of the requested article. This id is used to request the article model object with `dataSources.serlo.getUuid({ id: 41297 })`.
 
 Now the `serlo` data source will make the following request to the database layer:
 
