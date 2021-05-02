@@ -44,8 +44,8 @@ Via the `context` argument (= 3rd argument) each resolver function has access to
 resolverFunction(parent, args, { dataSources }) {
   // use dataSources here to make requests to services
 
-  // An example: request an uuid
-  const uuid = await dataSources.serlo.getUuid({ id: ... })
+  // An example: request the alias
+  const uuid = await dataSources.serlo.getAlias({ instance: "...", path: "..." })
 }
 ```
 
