@@ -38,20 +38,28 @@ interface ArticleRevision implements AbstractUuid {
 
 # Model types
 
-In the Serlo software, GraphQL types are represented by so called *model types* or *model objects*. They hold all information necessary to dynamically get all properties of the GraphQL type they represent. For the GraphQL type `Article` its model type is for example:
+In the Serlo software, GraphQL types are represented by so called *model types* or *model objects*. They hold all information necessary to dynamically get all properties of the GraphQL type they represent. They are located in `~/internals/graphql`. As a parameter you give the name of the GraphQL type, union or interface. For the GraphQL type `Article` its model type is for example:
 
 ```ts
-interface ArticleModel {
+type Model<"Article"> = {
   id: number
   currentRevisionId: number | null
   ...
 }
 ```
 
-You see that instead of `currentRevision` beeing an object of type `ArticleRevision` it only holds the id of its `currentRevision` (or `null` in case there is no reviewed revisions yet). When `currentRevision` is requested by a GraphQL query we can use this `id` to retrieve the current revision dynamically. Thus we do not need to directly store the current revision inside the model. This has some advantages:
+Sidenote: You see that instead of `currentRevision` being an object of type `ArticleRevision` it only holds the id of its `currentRevision` (or `null` in case there is no reviewed revisions yet). When `currentRevision` is requested by a GraphQL query we can use this `id` to retrieve the current revision dynamically. Thus we do not need to directly store the current revision inside the model. This has some advantages:
 
-1. **Performance:** When a model of an article is created we only need to retrieve the id of it's current revision and therefore we do not need to query the whole revision object. This will end fewer database requests and thus a better performance.
+1. **Performance:** When a model of an article is created we only need to retrieve the id of its current revision and therefore we do not need to query the whole revision object. This will end fewer database requests and thus a better performance.
 2. **Caching:** The model object of an article is smaller. When we cache it we have a smaller footprint in necessary space. Also the handling of updates is easier since we do not need to update the article model object when the revision model object changes.
+
+Similarly `Model<"ArticleRevision">` is the model type of `ArticleRevision` and `Model<"User">` is the model type of `User`. The type function `Model<"...">` also works for GraphQL unions / interfaces. In this case it will return the union of all model types whose GraphQL type are in the GraphQL union or implement the GraphQL interface. For example:
+
+```ts
+type Model<"AbstractUuid"> = Model<"Article"> | Model<"ArticleRevision"> | Model<"User"> ...
+```
+
+See https://graphql.org/learn/schema/#interfaces and https://graphql.org/learn/schema/#union-types for an introduction about GraphQL unions / interfaces and https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types for an introduction about union types in TypeScript.
 
 # Resolver functions
 
@@ -67,7 +75,7 @@ const resolvers = {
 }
 ```
 
-The `parent` will be the model object of the current article. For example the object `{ id: 123, currentRevisionId: 456, ... }` might be passed as `parent` to `currentRevision`. `args` are arguments which might be passed to the GraphQL request for this particular property (see https://graphql.org/learn/queries/#arguments ). Since `currentRevision` has no arguments defined in our schema it will be an empty object `{}` at runtime. `context` is a dictionary with helper objects for calculating the property. For example `context` will have a `dataSources` object which which requests to the used services can be made (see the article [data sources](https://github.com/serlo/api.serlo.org/wiki/Data-sources)).
+The `parent` is the model object described in the previous section. For example the object `{ id: 123, currentRevisionId: 456, ... }` might be passed as `parent` to `currentRevision`. `args` are arguments which might be passed to the GraphQL request for this particular property (see https://graphql.org/learn/queries/#arguments ). Since `currentRevision` has no arguments defined in our schema it will be an empty object `{}` at runtime. `context` is a dictionary with helper objects for calculating the property. For example `context` will have a `dataSources` object which which requests to the used services can be made (see the article [data sources](https://github.com/serlo/api.serlo.org/wiki/Data-sources)).
 
 Since the property `currentRevision` is defined by
 
