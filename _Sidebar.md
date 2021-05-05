@@ -13,6 +13,5 @@
 * [How a GraphQL request is resolved](https://github.com/serlo/api.serlo.org/wiki/How-a-GraphQL-request-is-resolved)
 * [Working with the cache](https://github.com/serlo/api.serlo.org/wiki/Cache)
 * [Data sources](https://github.com/serlo/api.serlo.org/wiki/Data-sources)
-* [Model types](https://github.com/serlo/api.serlo.org/wiki/Model-types)
 * [Resolvers](https://github.com/serlo/api.serlo.org/wiki/Resolvers)
 * [Overview of type system](https://github.com/serlo/api.serlo.org/wiki/Overview-of-type-system)
