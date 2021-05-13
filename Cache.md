@@ -73,7 +73,9 @@ Even with the above mechanism we can end up with invalid cache entries due to bu
 
 ```graphql
 mutation {
-  _removeCache(key: "<cache key you want to delete>")
+  _cache {
+    remove(key: "<cache key you want to delete>")
+  }
 } 
 ```
 
