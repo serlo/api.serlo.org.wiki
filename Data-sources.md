@@ -114,7 +114,7 @@ To create such endpoints we have the following helper functions (see the documen
 
 We also have a detailed example how you can add data source endpoints:
 
-* [How to add a mutation](https://github.com/serlo/api.serlo.org/blob/example-dictionary/__tests__/examples/data-sources/how-to-create-a-mutation.ts)
+* [How to add a mutation](https://github.com/serlo/api.serlo.org/blob/master/__tests__/examples/data-sources/how-to-create-a-mutation.ts)
 
 # How to add new data sources
 
