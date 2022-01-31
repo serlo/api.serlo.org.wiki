@@ -14,4 +14,5 @@
 * [Working with the cache](https://github.com/serlo/api.serlo.org/wiki/Cache)
 * [Data sources](https://github.com/serlo/api.serlo.org/wiki/Data-sources)
 * [Resolvers](https://github.com/serlo/api.serlo.org/wiki/Resolvers)
+* [Testing](https://github.com/serlo/api.serlo.org/wiki/Testing)
 * [Overview of type system](https://github.com/serlo/api.serlo.org/wiki/Overview-of-type-system)
