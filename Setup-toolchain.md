@@ -29,3 +29,11 @@ asdf list all yarn
 asdf install yarn 1.22.18
 asdf global yarn 1.22.18
 ```
+
+## Cloning the repository
+
+Clone the repository you want to work in. Follow the instructions in the `README.md` for setting up the work environment.
+
+## Setup of editor
+
+TODO: Write instructions for setting up VScode / intelij / nvim
