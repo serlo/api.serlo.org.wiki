@@ -36,4 +36,6 @@ Clone the repository you want to work in. Follow the instructions in the `README
 
 ## Setup of editor
 
+* VSCode for TypeScript: https://github.com/serlo/frontend/wiki/VS-Code
+
 TODO: Write instructions for setting up VScode / intelij / nvim
